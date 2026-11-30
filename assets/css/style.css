@@ -1,0 +1,36 @@
+:root {
+    --primary-dark: #05012D;
+    --primary-pink: #E62662;
+    --royal-purple: #1E0685;
+    --burgundy: #8E0420;
+    --violet: #8D13B3;
+    --bright-purple: #D94DDB;
+
+    --white: #FFFFFF;
+    --light-bg: #F8F5FF;
+    --text-dark: #17132E;
+    --text-light: #FFFFFF;
+}
+
+/* Accessible skip navigation link */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    background: var(--white);
+    color: var(--primary-dark);
+    padding: 12px;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+/* Visible keyboard focus */
+
+*:focus-visible {
+    outline: 3px solid var(--bright-purple);
+    outline-offset: 4px;
+}
