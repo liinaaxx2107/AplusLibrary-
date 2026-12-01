@@ -1,3 +1,9 @@
+<?php
+
+$isLoggedIn = isset($_SESSION['username']);
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -26,17 +32,54 @@
     </a>
 
     <nav aria-label="Main navigation">
+
         <ul>
-            <li><a href="index.php">Home</a></li>
-            <li><a href="books.php">Browse Books</a></li>
-            <li><a href="my_reservations.php">My Reservations</a></li>
-            <li><a href="login.php">Login</a></li>
+
             <li>
-                <a href="register.php" class="register-link">
-                    Register
-                </a>
+                <a href="index.php">Home</a>
             </li>
+
+            <?php if ($isLoggedIn): ?>
+
+                <li>
+                    <a href="books.php">Browse Books</a>
+                </li>
+
+                <li>
+                    <a href="my_reservations.php">My Reservations</a>
+                </li>
+
+                <li>
+                    <span>
+                        Welcome,
+                        <?= htmlspecialchars(
+                            $_SESSION['firstname'] ?? $_SESSION['username'],
+                            ENT_QUOTES,
+                            'UTF-8'
+                        ) ?>!
+                    </span>
+                </li>
+
+                <li>
+                    <a href="logout.php">Logout</a>
+                </li>
+
+            <?php else: ?>
+
+                <li>
+                    <a href="login.php">Login</a>
+                </li>
+
+                <li>
+                    <a href="register.php" class="register-link">
+                        Register
+                    </a>
+                </li>
+
+            <?php endif; ?>
+
         </ul>
+
     </nav>
 
 </header>

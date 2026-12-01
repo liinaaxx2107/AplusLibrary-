@@ -5,13 +5,13 @@ $dbname = 'aplus_library';
 $username = 'root';
 $password = '';
 
-try{
+try {
 
     $pdo = new PDO(
-        "mysql:host=$host;dbnamme=$dbname;charset=utf8mb4",
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
         $username,
         $password
-    );    
+    );
 
     $pdo->setAttribute(
         PDO::ATTR_ERRMODE,
@@ -23,7 +23,10 @@ try{
         PDO::FETCH_ASSOC
     );
 
-
+    $pdo->setAttribute(
+        PDO::ATTR_EMULATE_PREPARES,
+        false
+    );
 
 } catch (PDOException $e) {
 
@@ -32,5 +35,3 @@ try{
     exit('Database connection failed. Please try again later.');
 
 }
-
-?>
