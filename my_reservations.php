@@ -62,18 +62,28 @@ require_once __DIR__ . '/includes/header.php';
 
 <main id="main-content" class="reservations-page">
 
-    <h1>My Reservations</h1>
+    <section class="reservations-hero" aria-labelledby="reservations-heading">
 
-    <p>
-        View and manage the books you have reserved.
-    </p>
+        <div class="reservations-hero-content">
+
+            <p class="hero-label">YOUR READING COLLECTION</p>
+
+            <h1 id="reservations-heading">My Reservations</h1>
+
+            <p>
+                View and manage the books you have reserved.
+            </p>
+
+        </div>
+
+    </section>
 
 
     <!-- SUCCESS MESSAGE -->
 
     <?php if (isset($_SESSION['reservation_message'])): ?>
 
-        <p role="status">
+        <p role="status" style="background-color: #00C896 !important; color: #05012D !important;">
             <?= e($_SESSION['reservation_message']) ?>
         </p>
 

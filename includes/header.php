@@ -8,6 +8,10 @@ $isLoggedIn = isset($_SESSION['username']);
 <html lang="en">
 
 <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Carrois+Gothic+SC&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -31,10 +35,21 @@ $isLoggedIn = isset($_SESSION['username']);
         A+ <span>Library</span>
     </a>
 
+    <?php if ($isLoggedIn): ?>
+        <div class="header-welcome">
+            Welcome back,
+            <strong>
+                <?= htmlspecialchars(
+                    $_SESSION['firstname'] ?? $_SESSION['username'],
+                    ENT_QUOTES,
+                    'UTF-8'
+                ) ?>!
+            </strong>
+        </div>
+    <?php endif; ?>
+
     <nav aria-label="Main navigation">
-
         <ul>
-
             <li>
                 <a href="index.php">Home</a>
             </li>
@@ -50,17 +65,6 @@ $isLoggedIn = isset($_SESSION['username']);
                 </li>
 
                 <li>
-                    <span>
-                        Welcome,
-                        <?= htmlspecialchars(
-                            $_SESSION['firstname'] ?? $_SESSION['username'],
-                            ENT_QUOTES,
-                            'UTF-8'
-                        ) ?>!
-                    </span>
-                </li>
-
-                <li>
                     <a href="logout.php">Logout</a>
                 </li>
 
@@ -71,15 +75,11 @@ $isLoggedIn = isset($_SESSION['username']);
                 </li>
 
                 <li>
-                    <a href="register.php" class="register-link">
-                        Register
-                    </a>
+                    <a href="register.php" class="register-link">Register</a>
                 </li>
 
             <?php endif; ?>
-
         </ul>
-
     </nav>
 
 </header>

@@ -34,3 +34,29 @@ function verifyCsrfToken(string $token): bool
     return isset($_SESSION['csrf_token'])
         && hash_equals($_SESSION['csrf_token'], $token);
 }
+
+// Get the image filename for a book
+// Get the image filename for a book
+function bookCoverFilename(string $bookTitle): ?string
+{
+    $covers = [
+        'Computers in Business' => 'computers-in-business.webp',
+        'Exploring Peru' => 'exploring-peru.webp',
+        'Business Strategy' => 'business-strategy.webp',
+        'A Guide to Nutrition' => 'a-guide-to-nutrition.webp',
+        'Cooking for Children' => 'cooking-for-children.webp',
+        'Computers for Idiots' => 'computers-for-idiots.webp',
+        'My Life in Pictures' => 'my-life-in-pictures.webp',
+        'The Da Vinci Code' => 'the-da-vinci-code.webp',
+        'Optimising Your Business' => 'optimising-your-business.webp',
+        'Tara Road' => 'tara-road.webp',
+        'How to Cook Italian Food' => 'how-to-cook-italian-food.webp',
+
+        // Three additional books
+        'My Ranch in Texas' => 'my-ranch-in-texas.webp',
+        'My Life in Bits' => 'my-life-in-bits.webp',
+        'Shooting History' => 'shooting-history.webp'
+    ];
+
+    return $covers[$bookTitle] ?? null;
+}

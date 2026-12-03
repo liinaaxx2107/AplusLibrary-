@@ -161,7 +161,7 @@ require_once __DIR__ . '/includes/header.php';
 
     <?php if (isset($_SESSION['reservation_message'])): ?>
 
-    <p role="status">
+    <p role="status" style="background-color: #00C896 !important; color: #05012D !important;">
         <?= e($_SESSION['reservation_message']) ?>
     </p>
 
@@ -262,7 +262,21 @@ require_once __DIR__ . '/includes/header.php';
 
         <?php foreach ($books as $book): ?>
 
-            <article class="book-card">
+    <?php $coverImage = bookCoverFilename($book['BookTitle']); ?>
+
+    <article class="book-card">
+
+        <div class="book-cover">
+            <?php if ($coverImage !== null): ?>
+                <img
+                    src="assets/images/books/<?= e($coverImage) ?>"
+                    alt="Cover of <?= e($book['BookTitle']) ?>"
+                    loading="lazy"
+                >
+            <?php endif; ?>
+        </div>
+
+        <div class="book-card-content">
 
                     <h2><?= e($book['BookTitle']) ?></h2>
 
@@ -337,11 +351,13 @@ require_once __DIR__ . '/includes/header.php';
 
             <?php endif; ?>
 
-            <hr>
+                       <hr>
 
-                </article>
+        </div> <!-- Close book-card-content -->
 
-                    <?php endforeach; ?>
+    </article>
+
+    <?php endforeach; ?>
 
     </div>
 

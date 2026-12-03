@@ -183,7 +183,28 @@ require_once __DIR__ . '/includes/header.php';
         <?php endif; ?>
 
     </section>
+    
+    <!-- BOOKS DECORATIVE BANNER -->
 
+    <section class="reading-banner">
+
+        <img
+            src="assets/images/homepage-book-banner.webp"
+            alt="An open book surrounded by beautiful purple flowers"
+            class="reading-banner-image"
+        >
+
+        <div class="reading-banner-overlay">
+            <p class="reading-banner-label">A WORLD OF STORIES</p>
+
+            <h2>Every Book Opens a New World.</h2>
+
+            <p>
+                Discover stories, explore ideas and let your imagination wander.
+            </p>
+        </div>
+
+    </section>
 
     <!-- CATEGORIES SECTION -->
 
@@ -233,85 +254,80 @@ require_once __DIR__ . '/includes/header.php';
 
 
     <!-- FEATURED BOOKS SECTION -->
+<section class="home-featured">
 
-    <section class="home-featured">
+    <div class="section-heading">
+        <p class="section-label">HANDPICKED FOR YOU</p>
+        <h2>Featured Books</h2>
+        <p>Take a look at some books from our collection.</p>
+    </div>
 
-        <div class="section-heading">
+    <?php if (!empty($featuredBooks)): ?>
 
-            <p class="section-label">HANDPICKED FOR YOU</p>
+        <div class="featured-grid">
 
-            <h2>Featured Books</h2>
+            <?php foreach ($featuredBooks as $book): ?>
 
-            <p>
-                Take a look at some books from our collection.
-            </p>
+                <?php $coverImage = bookCoverFilename($book['BookTitle']); ?>
+
+                <article class="featured-card">
+
+                    <div class="featured-cover">
+
+                        <?php if ($coverImage !== null): ?>
+
+                            <img
+                                src="assets/images/books/<?= e($coverImage) ?>"
+                                alt="Cover of <?= e($book['BookTitle']) ?>"
+                                loading="lazy"
+                            >
+
+                        <?php endif; ?>
+
+                    </div>
+
+                    <div class="featured-card-content">
+
+                        <h3><?= e($book['BookTitle']) ?></h3>
+
+                        <p><?= e($book['Author']) ?></p>
+
+                        <span class="featured-category">
+                            <?= e($book['CategoryDescription']) ?>
+                        </span>
+
+                        <p class="featured-availability">
+                            <?php if ($book['Reserved'] === 'N'): ?>
+                                <span>Available</span>
+                            <?php else: ?>
+                                <span>Currently reserved</span>
+                            <?php endif; ?>
+                        </p>
+
+                    </div>
+
+                </article>
+
+            <?php endforeach; ?>
 
         </div>
 
-        <?php if (!empty($featuredBooks)): ?>
+    <?php else: ?>
 
-            <div class="featured-grid">
+        <p>No books are currently available in our catalogue.</p>
 
-                <?php foreach ($featuredBooks as $book): ?>
+    <?php endif; ?>
 
-                    <article class="featured-card">
+    <?php if ($isLoggedIn): ?>
 
-                        <div class="featured-card-top">
-                            <span>A+ LIBRARY</span>
-                        </div>
+        <a href="books.php" class="button-primary">
+            View All Books
+        </a>
 
-                        <div class="featured-card-content">
+    <?php endif; ?>
 
-                            <h3>
-                                <?= e($book['BookTitle']) ?>
-                            </h3>
-
-                            <p>
-                                <?= e($book['Author']) ?>
-                            </p>
-
-                            <span class="featured-category">
-                                <?= e($book['CategoryDescription']) ?>
-                            </span>
-
-                            <p class="featured-availability">
-
-                                <?php if ($book['Reserved'] === 'N'): ?>
-
-                                    <span>Available</span>
-
-                                <?php else: ?>
-
-                                    <span>Currently reserved</span>
-
-                                <?php endif; ?>
-
-                            </p>
-
-                        </div>
-
-                    </article>
-
-                <?php endforeach; ?>
-
-            </div>
-
-        <?php else: ?>
-
-            <p>No books are currently available in our catalogue.</p>
-
-        <?php endif; ?>
-
-        <?php if ($isLoggedIn): ?>
-
-            <a href="books.php" class="button-primary">
-                View All Books
-            </a>
-
-        <?php endif; ?>
-
-    </section>
-
+</section>
+   
 </main>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

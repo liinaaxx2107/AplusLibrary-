@@ -67,7 +67,7 @@ require_once __DIR__ . '/includes/header.php';
 
 ?>
 
-<main id="main-content" class="auth-page">
+<main id="main-content" class="auth-page login-page">
 
     <section class="auth-panel" aria-labelledby="login-heading">
 

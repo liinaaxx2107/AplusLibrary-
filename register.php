@@ -19,6 +19,7 @@ $values = [
     'address1' => '',
     'address2' => '',
     'city' => '',
+    'country_code' => '+353',
     'mobile' => ''
 ];
 
@@ -44,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Check required fields
     $labels = [
+        'country_code' => 'Country code',
         'username' => 'Username',
         'firstname' => 'First name',
         'surname' => 'Surname',
@@ -66,6 +68,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Validate mobile number
+
+    // Validate country code
+$allowedCountryCodes = [
+    '+353',
+    '+380',
+    '+44',
+    '+48',
+    '+49',
+    '+33',
+    '+1'
+];
+
+if (!in_array($values['country_code'], $allowedCountryCodes, true)) {
+    $errors['country_code'] = 'Please select a valid country code.';
+}
     if (
         $values['mobile'] !== '' &&
         !preg_match('/^[0-9]{10}$/', $values['mobile'])
@@ -113,9 +130,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Insert new user into database
                 $sql = "INSERT INTO Users
-                    (Username, `Password`, FirstName, Surname,
-                    AddressLine1, AddressLine2, City, Mobile)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+                (Username, `Password`, FirstName, Surname,
+                AddressLine1, AddressLine2, City, CountryCode, Mobile)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
                 $statement = $pdo->prepare($sql);
 
@@ -127,6 +144,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $values['address1'],
                     $values['address2'],
                     $values['city'],
+                    $values['country_code'],
                     $values['mobile']
                 ]);
 
@@ -286,7 +304,23 @@ require_once __DIR__ . '/includes/header.php';
                 required
             >
         </div>
+            <div>
+                <label for="country_code">Country Code</label>
 
+                <select
+                    id="country_code"
+                    name="country_code"
+                    required
+                >
+                    <option value="+353" <?= $values['country_code'] === '+353' ? 'selected' : '' ?>>+353 Ireland</option>
+                    <option value="+380" <?= $values['country_code'] === '+380' ? 'selected' : '' ?>>+380 Ukraine</option>
+                    <option value="+44" <?= $values['country_code'] === '+44' ? 'selected' : '' ?>>+44 United Kingdom</option>
+                    <option value="+48" <?= $values['country_code'] === '+48' ? 'selected' : '' ?>>+48 Poland</option>
+                    <option value="+49" <?= $values['country_code'] === '+49' ? 'selected' : '' ?>>+49 Germany</option>
+                    <option value="+33" <?= $values['country_code'] === '+33' ? 'selected' : '' ?>>+33 France</option>
+                    <option value="+1" <?= $values['country_code'] === '+1' ? 'selected' : '' ?>>+1 United States</option>
+                </select>
+            </div>
         <div>
             <label for="mobile">Mobile Number</label>
 
@@ -316,7 +350,6 @@ require_once __DIR__ . '/includes/header.php';
                 id="password"
                 name="password"
                 minlength="6"
-                maxlength="6"
                 autocomplete="new-password"
                 required
             >
@@ -334,7 +367,6 @@ require_once __DIR__ . '/includes/header.php';
                 id="confirm_password"
                 name="confirm_password"
                 minlength="6"
-                maxlength="6"
                 autocomplete="new-password"
                 required
             >
